@@ -1,0 +1,6 @@
+# Frontend dependencies
+calculator-frontend/node_modules/
+calculator-frontend/.angular/cache/
+
+# Backend build output
+calculator-backend/target/

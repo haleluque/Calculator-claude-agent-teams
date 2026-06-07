@@ -1,0 +1,78 @@
+<main class="mx-auto max-w-xl p-6">
+  <h1 class="mb-6 text-3xl font-bold text-gray-800">Calculadora</h1>
+
+  <section class="rounded-xl bg-white p-6 shadow">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <label class="flex flex-col text-sm font-medium text-gray-700">
+        Operando A
+        <input
+          #a
+          type="number"
+          [value]="operandA()"
+          (input)="operandA.set(toNumber(a.value))"
+          class="mt-1 rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+        />
+      </label>
+
+      <label class="flex flex-col text-sm font-medium text-gray-700">
+        Operador
+        <select
+          #op
+          [value]="operator()"
+          (change)="operator.set(op.value)"
+          class="mt-1 rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+        >
+          @for (o of operators; track o) {
+            <option [value]="o">{{ o }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="flex flex-col text-sm font-medium text-gray-700">
+        Operando B
+        <input
+          #b
+          type="number"
+          [value]="operandB()"
+          (input)="operandB.set(toNumber(b.value))"
+          class="mt-1 rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+        />
+      </label>
+    </div>
+
+    <button
+      type="button"
+      (click)="evaluate()"
+      [disabled]="loading()"
+      class="mt-6 w-full rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+    >
+      @if (loading()) {
+        Calculando…
+      } @else {
+        Calcular
+      }
+    </button>
+
+    @if (error(); as err) {
+      <p class="mt-4 rounded-lg bg-red-50 px-3 py-2 text-red-700">{{ err }}</p>
+    } @else if (result() !== null) {
+      <p class="mt-4 text-center text-2xl font-bold text-gray-800">
+        Resultado: {{ result() }}
+      </p>
+    }
+  </section>
+
+  <section class="mt-8">
+    <h2 class="mb-3 text-xl font-semibold text-gray-800">Historial</h2>
+    <ul class="space-y-2">
+      @for (item of history(); track item.id) {
+        <li class="rounded-lg bg-white px-4 py-2 shadow-sm">
+          {{ item.operandA }} {{ item.operator }} {{ item.operandB }} =
+          <span class="font-semibold">{{ item.result }}</span>
+        </li>
+      } @empty {
+        <li class="text-gray-500">Sin historial todavía.</li>
+      }
+    </ul>
+  </section>
+</main>
