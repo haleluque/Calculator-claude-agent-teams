@@ -2,6 +2,10 @@
 
 Full-stack calculator with history. Angular 17 frontend + Spring Boot 3 backend.
 
+## UI (before redesign)
+
+![Calculadora antes del rediseño](docs/screenshots/calculator-before-redesign.png)
+
 ## Stack
 
 | Layer | Technology |
