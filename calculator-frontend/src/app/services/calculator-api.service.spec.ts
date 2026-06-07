@@ -62,4 +62,14 @@ describe('CalculatorApiService', () => {
     expect(req.request.method).toBe('GET');
     req.flush(mockHistory);
   });
+
+  it('should DELETE the history', () => {
+    service.clearHistory().subscribe((res) => {
+      expect(res).toBeNull();
+    });
+
+    const req = httpMock.expectOne('/api/calculator/history');
+    expect(req.request.method).toBe('DELETE');
+    req.flush(null, { status: 204, statusText: 'No Content' });
+  });
 });

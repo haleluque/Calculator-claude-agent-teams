@@ -5,6 +5,8 @@ import com.calculator.dto.EvaluateResponse;
 import com.calculator.dto.HistoryEntryResponse;
 import com.calculator.service.CalculatorService;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -32,5 +34,12 @@ public class CalculatorController {
     @GetMapping("/history")
     public List<HistoryEntryResponse> history() {
         return service.getHistory();
+    }
+
+    /** Borra todo el historial de cálculos. */
+    @DeleteMapping("/history")
+    public ResponseEntity<Void> clearHistory() {
+        service.clearHistory();
+        return ResponseEntity.noContent().build();
     }
 }

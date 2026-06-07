@@ -15,7 +15,9 @@ import java.time.Instant;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -101,5 +103,39 @@ class CalculatorControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").isArray())
                 .andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void evaluate_power_returns200() throws Exception {
+        when(service.evaluate(any())).thenReturn(new EvaluateResponse(1024.0));
+
+        mockMvc.perform(post("/api/calculator/evaluate")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"operandA":2,"operandB":10,"operator":"^"}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.result").value(1024.0));
+    }
+
+    @Test
+    void evaluate_unaryWithoutOperandB_returns200() throws Exception {
+        when(service.evaluate(any())).thenReturn(new EvaluateResponse(3.0));
+
+        mockMvc.perform(post("/api/calculator/evaluate")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"operandA":9,"operator":"sqrt"}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.result").value(3.0));
+    }
+
+    @Test
+    void clearHistory_returns204() throws Exception {
+        mockMvc.perform(delete("/api/calculator/history"))
+                .andExpect(status().isNoContent());
+
+        verify(service).clearHistory();
     }
 }
