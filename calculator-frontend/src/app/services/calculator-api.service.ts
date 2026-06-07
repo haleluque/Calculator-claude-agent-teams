@@ -18,4 +18,8 @@ export class CalculatorApiService {
   getHistory(): Observable<HistoryEntry[]> {
     return this.http.get<HistoryEntry[]>(`${this.baseUrl}/history`);
   }
+
+  clearHistory(): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/history`);
+  }
 }
