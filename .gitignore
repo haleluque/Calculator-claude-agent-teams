@@ -4,3 +4,10 @@ calculator-frontend/.angular/cache/
 
 # Backend build output
 calculator-backend/target/
+
+# Frontend build output
+calculator-frontend/dist/
+
+# Playwright E2E scratch / screenshots
+.playwright-mcp/
+windows-calculator-e2e.png

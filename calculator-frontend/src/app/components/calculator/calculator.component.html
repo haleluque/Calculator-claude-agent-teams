@@ -1,77 +1,128 @@
-<main class="mx-auto max-w-xl p-6">
-  <h1 class="mb-6 text-3xl font-bold text-gray-800">Calculadora</h1>
+<main class="mx-auto flex max-w-md flex-col gap-6 p-4 sm:p-6">
+  <h1 class="text-center text-2xl font-semibold text-gray-100">Calculadora</h1>
 
-  <section class="rounded-xl bg-white p-6 shadow">
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-      <label class="flex flex-col text-sm font-medium text-gray-700">
-        Operando A
-        <input
-          #a
-          type="number"
-          [value]="operandA()"
-          (input)="operandA.set(toNumber(a.value))"
-          class="mt-1 rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
-        />
-      </label>
-
-      <label class="flex flex-col text-sm font-medium text-gray-700">
-        Operador
-        <select
-          #op
-          [value]="operator()"
-          (change)="operator.set(op.value)"
-          class="mt-1 rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
-        >
-          @for (o of operators; track o) {
-            <option [value]="o">{{ o }}</option>
-          }
-        </select>
-      </label>
-
-      <label class="flex flex-col text-sm font-medium text-gray-700">
-        Operando B
-        <input
-          #b
-          type="number"
-          [value]="operandB()"
-          (input)="operandB.set(toNumber(b.value))"
-          class="mt-1 rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
-        />
-      </label>
+  <!-- Calculator panel -->
+  <section class="overflow-hidden rounded-2xl bg-gray-900 shadow-xl ring-1 ring-gray-800">
+    <!-- Display -->
+    <div class="px-5 pt-5 pb-3 text-right">
+      <div class="h-5 text-sm text-gray-400" aria-hidden="true">{{ expression() }}</div>
+      <div
+        class="mt-1 break-all text-4xl font-light text-gray-50 sm:text-5xl"
+        role="status"
+        aria-live="polite"
+      >
+        {{ display() }}
+      </div>
     </div>
 
-    <button
-      type="button"
-      (click)="evaluate()"
-      [disabled]="loading()"
-      class="mt-6 w-full rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
-    >
-      @if (loading()) {
-        Calculando…
-      } @else {
-        Calcular
-      }
-    </button>
-
     @if (error(); as err) {
-      <p class="mt-4 rounded-lg bg-red-50 px-3 py-2 text-red-700">{{ err }}</p>
-    } @else if (result() !== null) {
-      <p class="mt-4 text-center text-2xl font-bold text-gray-800">
-        Resultado: {{ result() }}
-      </p>
+      <p class="mx-5 mb-2 rounded-lg bg-red-950 px-3 py-2 text-sm text-red-300">{{ err }}</p>
     }
+
+    <!-- Keypad -->
+    <div class="grid grid-cols-4 gap-px bg-gray-800 p-px">
+      <!-- Row 1: xʸ  x²  √  1/x -->
+      <button type="button" (click)="applyBinaryOperator('^')" [disabled]="loading()"
+        aria-label="elevar a la potencia"
+        class="bg-gray-800 py-4 text-lg text-gray-200 transition hover:bg-gray-700 active:bg-gray-600 disabled:opacity-40">xʸ</button>
+      <button type="button" (click)="applyUnaryOperator('sqr')" [disabled]="loading()"
+        aria-label="al cuadrado"
+        class="bg-gray-800 py-4 text-lg text-gray-200 transition hover:bg-gray-700 active:bg-gray-600 disabled:opacity-40">x²</button>
+      <button type="button" (click)="applyUnaryOperator('sqrt')" [disabled]="loading()"
+        aria-label="raíz cuadrada"
+        class="bg-gray-800 py-4 text-lg text-gray-200 transition hover:bg-gray-700 active:bg-gray-600 disabled:opacity-40">√</button>
+      <button type="button" (click)="applyUnaryOperator('reciprocal')" [disabled]="loading()"
+        aria-label="recíproco"
+        class="bg-gray-800 py-4 text-lg text-gray-200 transition hover:bg-gray-700 active:bg-gray-600 disabled:opacity-40">1/x</button>
+
+      <!-- Row 2: %  CE  C  ⌫ -->
+      <button type="button" (click)="applyBinaryOperator('%')" [disabled]="loading()"
+        aria-label="módulo"
+        class="bg-gray-800 py-4 text-lg text-gray-200 transition hover:bg-gray-700 active:bg-gray-600 disabled:opacity-40">%</button>
+      <button type="button" (click)="clearEntry()" [disabled]="loading()"
+        aria-label="borrar entrada"
+        class="bg-gray-800 py-4 text-lg text-gray-200 transition hover:bg-gray-700 active:bg-gray-600 disabled:opacity-40">CE</button>
+      <button type="button" (click)="clearAll()" [disabled]="loading()"
+        aria-label="borrar todo"
+        class="bg-gray-800 py-4 text-lg text-gray-200 transition hover:bg-gray-700 active:bg-gray-600 disabled:opacity-40">C</button>
+      <button type="button" (click)="backspace()" [disabled]="loading()"
+        aria-label="retroceso"
+        class="bg-gray-800 py-4 text-lg text-gray-200 transition hover:bg-gray-700 active:bg-gray-600 disabled:opacity-40">⌫</button>
+
+      <!-- Row 3: 7  8  9  ÷ -->
+      <button type="button" (click)="inputDigit('7')" [disabled]="loading()"
+        class="bg-gray-700 py-4 text-xl font-medium text-gray-50 transition hover:bg-gray-600 active:bg-gray-500 disabled:opacity-40">7</button>
+      <button type="button" (click)="inputDigit('8')" [disabled]="loading()"
+        class="bg-gray-700 py-4 text-xl font-medium text-gray-50 transition hover:bg-gray-600 active:bg-gray-500 disabled:opacity-40">8</button>
+      <button type="button" (click)="inputDigit('9')" [disabled]="loading()"
+        class="bg-gray-700 py-4 text-xl font-medium text-gray-50 transition hover:bg-gray-600 active:bg-gray-500 disabled:opacity-40">9</button>
+      <button type="button" (click)="applyBinaryOperator('/')" [disabled]="loading()"
+        aria-label="dividir"
+        class="bg-orange-600 py-4 text-xl font-semibold text-white transition hover:bg-orange-500 active:bg-orange-400 disabled:opacity-40">÷</button>
+
+      <!-- Row 4: 4  5  6  × -->
+      <button type="button" (click)="inputDigit('4')" [disabled]="loading()"
+        class="bg-gray-700 py-4 text-xl font-medium text-gray-50 transition hover:bg-gray-600 active:bg-gray-500 disabled:opacity-40">4</button>
+      <button type="button" (click)="inputDigit('5')" [disabled]="loading()"
+        class="bg-gray-700 py-4 text-xl font-medium text-gray-50 transition hover:bg-gray-600 active:bg-gray-500 disabled:opacity-40">5</button>
+      <button type="button" (click)="inputDigit('6')" [disabled]="loading()"
+        class="bg-gray-700 py-4 text-xl font-medium text-gray-50 transition hover:bg-gray-600 active:bg-gray-500 disabled:opacity-40">6</button>
+      <button type="button" (click)="applyBinaryOperator('*')" [disabled]="loading()"
+        aria-label="multiplicar"
+        class="bg-orange-600 py-4 text-xl font-semibold text-white transition hover:bg-orange-500 active:bg-orange-400 disabled:opacity-40">×</button>
+
+      <!-- Row 5: 1  2  3  − -->
+      <button type="button" (click)="inputDigit('1')" [disabled]="loading()"
+        class="bg-gray-700 py-4 text-xl font-medium text-gray-50 transition hover:bg-gray-600 active:bg-gray-500 disabled:opacity-40">1</button>
+      <button type="button" (click)="inputDigit('2')" [disabled]="loading()"
+        class="bg-gray-700 py-4 text-xl font-medium text-gray-50 transition hover:bg-gray-600 active:bg-gray-500 disabled:opacity-40">2</button>
+      <button type="button" (click)="inputDigit('3')" [disabled]="loading()"
+        class="bg-gray-700 py-4 text-xl font-medium text-gray-50 transition hover:bg-gray-600 active:bg-gray-500 disabled:opacity-40">3</button>
+      <button type="button" (click)="applyBinaryOperator('-')" [disabled]="loading()"
+        aria-label="restar"
+        class="bg-orange-600 py-4 text-xl font-semibold text-white transition hover:bg-orange-500 active:bg-orange-400 disabled:opacity-40">−</button>
+
+      <!-- Row 6: ±  0  .  + -->
+      <button type="button" (click)="negate()" [disabled]="loading()"
+        aria-label="cambiar signo"
+        class="bg-gray-700 py-4 text-xl font-medium text-gray-50 transition hover:bg-gray-600 active:bg-gray-500 disabled:opacity-40">±</button>
+      <button type="button" (click)="inputDigit('0')" [disabled]="loading()"
+        class="bg-gray-700 py-4 text-xl font-medium text-gray-50 transition hover:bg-gray-600 active:bg-gray-500 disabled:opacity-40">0</button>
+      <button type="button" (click)="inputDecimal()" [disabled]="loading()"
+        aria-label="punto decimal"
+        class="bg-gray-700 py-4 text-xl font-medium text-gray-50 transition hover:bg-gray-600 active:bg-gray-500 disabled:opacity-40">.</button>
+      <button type="button" (click)="applyBinaryOperator('+')" [disabled]="loading()"
+        aria-label="sumar"
+        class="bg-orange-600 py-4 text-xl font-semibold text-white transition hover:bg-orange-500 active:bg-orange-400 disabled:opacity-40">+</button>
+
+      <!-- Row 7: = (full width) -->
+      <button type="button" (click)="equals()" [disabled]="loading()"
+        aria-label="igual"
+        class="col-span-4 bg-orange-600 py-4 text-xl font-semibold text-white transition hover:bg-orange-500 active:bg-orange-400 disabled:opacity-40">=</button>
+    </div>
   </section>
 
-  <section class="mt-8">
-    <h2 class="mb-3 text-xl font-semibold text-gray-800">Historial</h2>
-    <ul class="space-y-2">
+  <!-- History panel -->
+  <section class="rounded-2xl bg-gray-900 p-4 shadow-xl ring-1 ring-gray-800">
+    <div class="mb-3 flex items-center justify-between">
+      <h2 class="text-lg font-semibold text-gray-100">Historial</h2>
+      <button
+        type="button"
+        (click)="clearHistory()"
+        [disabled]="loading()"
+        class="rounded-lg bg-gray-700 px-3 py-1.5 text-sm text-gray-200 transition hover:bg-gray-600 active:bg-gray-500 disabled:opacity-40"
+      >
+        Borrar historial
+      </button>
+    </div>
+
+    <ul class="space-y-1.5">
       @for (item of history(); track item.id) {
-        <li class="rounded-lg bg-white px-4 py-2 shadow-sm">
-          {{ item.operandA }} {{ item.operator }} {{ item.operandB }} =
-          <span class="font-semibold">{{ item.result }}</span>
+        <li class="rounded-lg bg-gray-800 px-3 py-2 text-sm text-gray-200">
+          {{ formatHistory(item) }}
         </li>
       } @empty {
-        <li class="text-gray-500">Sin historial todavía.</li>
+        <li class="px-1 py-2 text-sm text-gray-500">Sin historial todavía.</li>
       }
     </ul>
   </section>
