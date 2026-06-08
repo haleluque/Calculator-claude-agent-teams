@@ -1,5 +1,32 @@
 {
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(Select-String -Pattern \"evaluate-request.model|calculator-api.service\")",
+      "Bash(mvn test *)",
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(grep -h \"Tests run\" target/surefire-reports/*.txt)",
+      "Bash(ls target/surefire-reports/*.txt)",
+      "Bash(mvn -q spring-boot:run)",
+      "Bash(npm start *)",
+      "mcp__playwright__browser_navigate",
+      "mcp__playwright__browser_snapshot",
+      "Bash(curl -s http://localhost:8080/api/calculator/history)",
+      "Bash(tasklist)",
+      "Bash(curl -s -o /dev/null -w \"DELETE status=%{http_code}\\\\n\" -X DELETE http://localhost:8080/api/calculator/history)",
+      "mcp__playwright__browser_console_messages",
+      "mcp__playwright__browser_click",
+      "mcp__playwright__browser_wait_for",
+      "mcp__playwright__browser_take_screenshot",
+      "Bash(ls -la docs/screenshots/)",
+      "Bash(ls -la windows-calculator-e2e.png)",
+      "Bash(git checkout *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
   }
 }

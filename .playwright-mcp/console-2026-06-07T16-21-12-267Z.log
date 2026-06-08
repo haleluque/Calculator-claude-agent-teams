@@ -1,0 +1,2 @@
+[      78ms] [LOG] Angular is running in development mode. @ http://localhost:4200/@fs/C:/Workspace/Agentic%20AI/CalculatorClaudeCode/calculator-frontend/.angular/cache/17.3.17/vite/deps/chunk-GSEU53OH.js?v=43bb3799:20086
+[  160862ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://localhost:4200/api/calculator/evaluate:0

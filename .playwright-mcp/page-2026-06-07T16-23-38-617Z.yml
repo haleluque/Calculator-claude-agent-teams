@@ -1,0 +1,41 @@
+- main [ref=e4]:
+  - heading "Calculadora" [level=1] [ref=e5]
+  - generic [ref=e6]:
+    - generic [ref=e7]:
+      - generic [ref=e8]: 2 ^
+      - status [ref=e9]: "10"
+    - generic [ref=e10]:
+      - button "elevar a la potencia" [ref=e11] [cursor=pointer]: xʸ
+      - button "al cuadrado" [ref=e12] [cursor=pointer]: x²
+      - button "raíz cuadrada" [ref=e13] [cursor=pointer]: √
+      - button "recíproco" [ref=e14] [cursor=pointer]: 1/x
+      - button "módulo" [ref=e15] [cursor=pointer]: "%"
+      - button "borrar entrada" [ref=e16] [cursor=pointer]: CE
+      - button "borrar todo" [ref=e17] [cursor=pointer]: C
+      - button "retroceso" [ref=e18] [cursor=pointer]: ⌫
+      - button "7" [ref=e19] [cursor=pointer]
+      - button "8" [ref=e20] [cursor=pointer]
+      - button "9" [ref=e21] [cursor=pointer]
+      - button "dividir" [ref=e22] [cursor=pointer]: ÷
+      - button "4" [ref=e23] [cursor=pointer]
+      - button "5" [ref=e24] [cursor=pointer]
+      - button "6" [ref=e25] [cursor=pointer]
+      - button "multiplicar" [ref=e26] [cursor=pointer]: ×
+      - button "1" [ref=e27] [cursor=pointer]
+      - button "2" [ref=e28] [cursor=pointer]
+      - button "3" [ref=e29] [cursor=pointer]
+      - button "restar" [ref=e30] [cursor=pointer]: −
+      - button "cambiar signo" [ref=e31] [cursor=pointer]: ±
+      - button "0" [active] [ref=e32] [cursor=pointer]
+      - button "punto decimal" [ref=e33] [cursor=pointer]: .
+      - button "sumar" [ref=e34] [cursor=pointer]: +
+      - button "igual" [ref=e35] [cursor=pointer]: =
+  - generic [ref=e36]:
+    - generic [ref=e37]:
+      - heading "Historial" [level=2] [ref=e38]
+      - button "Borrar historial" [ref=e39] [cursor=pointer]
+    - list [ref=e40]:
+      - listitem [ref=e45]: (4)² = 16
+      - listitem [ref=e44]: √(9) = 3
+      - listitem [ref=e43]: 8 + 2 = 10
+      - listitem [ref=e42]: 5 + 3 = 8
